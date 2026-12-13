@@ -761,8 +761,9 @@ export class PromptAppEngine {
     const thumbnailUrl = await uploadToR2(thumbBlob, 'images', `${stamp}.webp`, 'image/webp');
 
     const cleanTags = (hashtags || []).map(t => String(t).replace(/^#/, '').trim()).filter(Boolean).slice(0, 10);
+    const initialBaseViews = 500 + Math.floor(Math.random() * 1001);
     const payload = {
-      title, prompt, image_url: imageUrl, thumbnail_url: thumbnailUrl, user_id: this.state.currentUser.id, hashtags: cleanTags
+      title, prompt, image_url: imageUrl, thumbnail_url: thumbnailUrl, user_id: this.state.currentUser.id, hashtags: cleanTags, views: initialBaseViews
     };
     if (cropData && originalWidth && originalHeight) {
       payload.thumbnail_crop_data = cropData;
